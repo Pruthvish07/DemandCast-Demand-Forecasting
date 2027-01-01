@@ -5,19 +5,18 @@ __pycache__/
 venv/
 env/
 
-# Large Data & Model Weights (Keep sample_data.csv, ignore the rest)
+# Large Data & Model Weights (Retain sample_demand_batch.csv and lightweight demo artifacts)
 data/*.csv
 data/*.parquet
 data/*.zip
-!data/sample_data.csv
-models/*.pt
-models/*.pth
+!data/sample_demand_batch.csv
 models/*.h5
-models/*.pkl
+# Allow compact serialized models if needed; ignore huge checkpoints
+*.ckpt
 
-# Secrets & Environment Variables (API Keys for DocuMind)
+# Secrets & Environment Variables
 .env
 .streamlit/secrets.toml
 
 # Jupyter Notebook Checkpoints
-.ipynb_checkpoints
+.ipynb_checkpoints/

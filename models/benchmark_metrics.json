@@ -1,0 +1,115 @@
+{
+  "dataset": {
+    "rows": 58500,
+    "skus": 100,
+    "warehouses": 4,
+    "sku_store_series": 130,
+    "date_range": [
+      "2025-09-01",
+      "2026-11-24"
+    ],
+    "holdout_cutoff": "2026-09-26",
+    "holdout_days": 60
+  },
+  "models": {
+    "seasonal_naive_7d": {
+      "wmape": 38.37,
+      "mae": 33.12,
+      "rmse": 65.75
+    },
+    "moving_average_28d": {
+      "wmape": 31.86,
+      "mae": 27.5,
+      "rmse": 46.96
+    },
+    "xgboost_quantile": {
+      "wmape": 9.98,
+      "mae": 8.62,
+      "rmse": 14.73,
+      "p10_p90_coverage_pct": 85.2,
+      "pinball_p10": 1.86,
+      "pinball_p50": 4.31,
+      "pinball_p90": 2.25
+    },
+    "pytorch_lstm_quantile": {
+      "wmape": 8.83,
+      "mae": 7.65,
+      "rmse": 12.89,
+      "p10_p90_coverage_pct": 81.8,
+      "pinball_p10": 1.64,
+      "pinball_p50": 3.83,
+      "pinball_p90": 1.74
+    }
+  },
+  "improvements": {
+    "best_baseline": "Moving Average (28d)",
+    "xgboost_wmape_reduction_vs_seasonal_naive_pct": 73.99,
+    "xgboost_wmape_reduction_vs_best_baseline_pct": 68.68,
+    "lstm_wmape_reduction_vs_seasonal_naive_pct": 76.99
+  },
+  "horizons": {
+    "7d": {
+      "seasonal_naive": {
+        "wmape": 35.67,
+        "mae": 32.28,
+        "rmse": 63.5
+      },
+      "moving_average_28d": {
+        "wmape": 30.63,
+        "mae": 27.72,
+        "rmse": 45.03
+      },
+      "xgboost_p50": {
+        "wmape": 9.17,
+        "mae": 8.3,
+        "rmse": 12.82
+      },
+      "wmape_reduction_vs_seasonal_naive_pct": 74.29
+    },
+    "14d": {
+      "seasonal_naive": {
+        "wmape": 36.7,
+        "mae": 33.52,
+        "rmse": 65.84
+      },
+      "moving_average_28d": {
+        "wmape": 30.91,
+        "mae": 28.23,
+        "rmse": 47.36
+      },
+      "xgboost_p50": {
+        "wmape": 9.48,
+        "mae": 8.66,
+        "rmse": 13.77
+      },
+      "wmape_reduction_vs_seasonal_naive_pct": 74.16
+    },
+    "30d": {
+      "seasonal_naive": {
+        "wmape": 35.91,
+        "mae": 31.57,
+        "rmse": 64.06
+      },
+      "moving_average_28d": {
+        "wmape": 30.17,
+        "mae": 26.51,
+        "rmse": 45.25
+      },
+      "xgboost_p50": {
+        "wmape": 9.66,
+        "mae": 8.49,
+        "rmse": 13.75
+      },
+      "wmape_reduction_vs_seasonal_naive_pct": 73.11
+    }
+  },
+  "artifacts": {
+    "files_mb": {
+      "xgb_quantile_bundle.joblib": 1.337,
+      "lstm_quantile.pt": 0.127,
+      "holdout_predictions.parquet": 0.206
+    },
+    "total_mb": 1.67
+  },
+  "training_time_sec": 27.54
+}
